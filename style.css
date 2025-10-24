@@ -1,0 +1,84 @@
+body {
+  background: url('bg.jpeg') no-repeat center/cover;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+#game {
+  width: 800px;
+  height: 300px;
+  position: relative;
+  overflow: hidden;
+  border: 3px solid #333;
+  background: rgba(0,0,0,0.15);
+}
+
+/* ground line */
+#ground {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 25px;
+  background: #4cbb17;
+}
+
+/* GAROU */
+#garou {
+  position: absolute;
+  bottom: 25px;
+  left: 60px;
+  width: 100px;          /* Bigger for easier collision */
+  height: 100px;         /* Square, forgiving hitbox */
+  transform: scaleX(-1);
+}
+
+/* Jump animation - smoother + easier */
+.jump {
+  animation: jump 2.0s ease-out;
+}
+
+@keyframes jump {
+  0% { bottom: 25px; }
+  50% { bottom: 210px; }
+  100% { bottom: 25px; }
+}
+
+/* OBSTACLE */
+#obstacle {
+  position: absolute;
+  bottom: 25px;
+  width: 65px;
+  height: 65px;
+  right: -80px;
+  background: url("https://cdn-icons-png.flaticon.com/512/742/742751.png") no-repeat center/contain;
+  animation: move 4s linear infinite; /* Slower */
+}
+
+@keyframes move {
+  from { right: -80px; }
+  to { right: 900px; }
+}
+
+/* SCORE */
+#score {
+  margin-top: 12px;
+  font-size: 22px;
+  font-weight: bold;
+  color: #fef600;
+  text-shadow: 1px 1px #333;
+}
+
+/* QUOTE */
+#quote {
+  margin-top: 12px;
+  font-size: 18px;
+  font-style: italic;
+  color: yellowgreen;
+  text-shadow: 1px 1px #333;
+}
